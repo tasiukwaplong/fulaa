@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Approved FULAA Chapters — Federal University of Lafia Alumni</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="exco.html">Exco</a></li>
+        <li><a href="chapters.html" class="active">Chapters</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html">E-Shop</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Approved FULAA Chapters</h1>
+      <p>Connect with an officially recognized Federal University of Lafia Alumni chapter in your state or diaspora region.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px; align-items:center;">
+        <input type="text" id="chapterSearch" class="form-control" style="max-width:340px;" placeholder="Search chapter by state, city, or coordinator..." />
+        <select id="regionFilter" class="form-control" style="max-width:220px;">
+          <option value="All">All Regions</option>
+          <option value="North Central">North Central</option>
+          <option value="North West">North West</option>
+          <option value="North East">North East</option>
+          <option value="South West">South West</option>
+          <option value="South South">South South</option>
+          <option value="Diaspora">Diaspora</option>
+        </select>
+      </div>
+
+      <div class="grid-3" id="chaptersGrid"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 FULAA — Federal University of Lafia Alumni Association.</span>
+      <span><a href="index.html" style="color:var(--gold);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const CHAPTERS = [
+      { name: "Nasarawa State Chapter (Host)", region: "North Central", city: "Lafia", coordinator: "Comrade Musa Adamu", email: "nasarawa@fulaa.org.ng", status: "Approved • Active" },
+      { name: "FCT Abuja Chapter", region: "North Central", city: "Abuja", coordinator: "Barr. Hauwa Ibrahim", email: "abuja@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Lagos State Chapter", region: "South West", city: "Lagos", coordinator: "Mr. Chinedu Okafor", email: "lagos@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Plateau State Chapter", region: "North Central", city: "Jos", coordinator: "Mrs. Grace Yakubu", email: "plateau@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Kaduna State Chapter", region: "North West", city: "Kaduna", coordinator: "Mal. Sani Bello", email: "kaduna@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Kano State Chapter", region: "North West", city: "Kano", coordinator: "Engr. Bashir Garba", email: "kano@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Rivers State Chapter", region: "South South", city: "Port Harcourt", coordinator: "Ms. Blessing Eze", email: "rivers@fulaa.org.ng", status: "Approved • Active" },
+      { name: "Bauchi & Gombe Zonal Chapter", region: "North East", city: "Bauchi", coordinator: "Comrade Idris Lawal", email: "bauchi@fulaa.org.ng", status: "Approved • Active" },
+      { name: "FULAA UK & Europe Diaspora", region: "Diaspora", city: "London / Manchester", coordinator: "Dr. Amina Sadiq", email: "uk@fulaa.org.ng", status: "Approved • Active" }
+    ];
+
+    function renderChapters() {
+      const q = document.getElementById('chapterSearch').value.toLowerCase();
+      const region = document.getElementById('regionFilter').value;
+      const filtered = CHAPTERS.filter((c) => {
+        const matchRegion = region === 'All' || c.region === region;
+        const matchQ = !q || (c.name + ' ' + c.city + ' ' + c.coordinator).toLowerCase().includes(q);
+        return matchRegion && matchQ;
+      });
+      const grid = document.getElementById('chaptersGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="alert alert-info">No matching chapters found.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map((c) => `
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag" style="background:#ECFDF5; color:var(--green);">${escapeHtml(c.status)}</span>
+            <h3 class="card-title">${escapeHtml(c.name)}</h3>
+            <p class="card-text">
+              <strong>Region:</strong> ${escapeHtml(c.region)} (${escapeHtml(c.city)})<br/>
+              <strong>Coordinator:</strong> ${escapeHtml(c.coordinator)}<br/>
+              <strong>Email:</strong> ${escapeHtml(c.email)}
+            </p>
+            <a href="mailto:${escapeHtml(c.email)}?subject=FULAA%20Chapter%20Membership" class="btn btn-outline btn-sm">Connect with Chapter</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('chapterSearch').addEventListener('input', renderChapters);
+    document.getElementById('regionFilter').addEventListener('change', renderChapters);
+    renderChapters();
+  </script>
+</body>
+</html>

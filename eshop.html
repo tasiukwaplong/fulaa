@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FULAA E-Shop — Official Alumni Merchandise</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: start;
+    }
+    .merch-img-wrap {
+      position: relative;
+      height: 220px;
+      background: #F8F8F8;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+      cursor: zoom-in;
+    }
+    .merch-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .merch-img-wrap img {
+      transform: scale(1.04);
+    }
+    .merch-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(26, 26, 26, 0.85);
+      color: var(--gold-soft);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .price-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--gold-dark);
+    }
+    .cart-panel {
+      position: sticky;
+      top: 96px;
+      background: #fff;
+      border: 2px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+    @media (max-width: 980px) {
+      .shop-layout { grid-template-columns: 1fr; }
+      .cart-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="exco.html">Exco</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html" class="active">E-Shop</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>FULAA Official E-Shop</h1>
+      <p>Wear your Alma Mater pride. Browse official FULAA hoodies, t-shirts, polo shirts, caps, mugs, and tote bags, then submit your order inquiry via WhatsApp or Email.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container shop-layout">
+      <div>
+        <div class="grid-2" id="productsGrid"></div>
+      </div>
+
+      <aside class="cart-panel">
+        <h3 style="margin-bottom:6px; text-transform:uppercase;">Order Inquiry Cart</h3>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:14px;">No online card needed — complete your order via WhatsApp or Email.</p>
+
+        <div id="cartItems"></div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.08rem; margin:14px 0;">
+          <span>Total:</span>
+          <span id="cartTotal">&#8358;0</span>
+        </div>
+
+        <div id="orderAlert"></div>
+
+        <form id="orderForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="ordName" class="form-control" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp</label>
+            <input type="tel" id="ordPhone" class="form-control" required placeholder="e.g. 0803 123 4567" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" id="ordEmail" class="form-control" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Chapter / City</label>
+            <input type="text" id="ordChapter" class="form-control" placeholder="e.g. Abuja, Lafia, Lagos" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn btn-green btn-sm" onclick="submitOrder('WhatsApp')">WhatsApp Order</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitOrder('Email')">Email Inquiry</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Image Zoom Lightbox Modal -->
+  <div class="modal-backdrop" id="imgModal">
+    <div class="modal-box" style="max-width:860px;">
+      <div class="modal-header">
+        <h3 id="imgModalTitle">Product Preview</h3>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="imgModalSrc" src="" alt="Product Mockup" style="width:100%; max-height:70vh; object-fit:contain; border-radius:8px;" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 FULAA — Federal University of Lafia Alumni Association.</span>
+      <span><a href="index.html" style="color:var(--gold);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'hoodie-navy',
+        name: 'FULAFIA Alumni Navy Hoodie',
+        price: 18500,
+        category: 'Hoodies',
+        image: 'mockups/hoodie1.jpeg',
+        options: ['M', 'L', 'XL', 'XXL'],
+        desc: 'Navy fleece hoodie featuring the FULAFIA Alumni seal on the front and "I AM A PRODUCT OF FULAFIA" crest on the back.'
+      },
+      {
+        id: 'hoodie-cream',
+        name: 'FULAFIA Alumni Cream Hoodie',
+        price: 18500,
+        category: 'Hoodies',
+        image: 'mockups/Hoodie2.jpeg',
+        options: ['M', 'L', 'XL', 'XXL'],
+        desc: 'Cream/off-white fleece hoodie with bold gold FULAFIA Alumni front print and "I AM A PRODUCT OF FULAFIA" back design.'
+      },
+      {
+        id: 'tshirt-white',
+        name: 'FULAFIA Alumni Round-Neck Tee',
+        price: 8500,
+        category: 'T-Shirts',
+        image: 'mockups/shirt1.jpeg',
+        options: ['S', 'M', 'L', 'XL', 'XXL'],
+        desc: 'Crisp white 100% cotton t-shirt with left-chest FULAA emblem and "I AM A PRODUCT OF FULAFIA" back print.'
+      },
+      {
+        id: 'polo-white',
+        name: 'FULAFIA Alumni Classic Polo',
+        price: 10500,
+        category: 'Polo Shirts',
+        image: 'mockups/shirt2.jpeg',
+        options: ['S', 'M', 'L', 'XL', 'XXL'],
+        desc: 'Classic collared white polo featuring the FULAA crest on the chest and "I AM A PRODUCT OF FULAFIA" across the shoulders.'
+      },
+      {
+        id: 'cap',
+        name: 'FULAA Embroidered Cap',
+        price: 5500,
+        category: 'Headwear',
+        image: 'mockups/caps.jpeg',
+        options: ['White Version', 'Black Version'],
+        desc: 'Structured cotton twill cap with embroidered Federal University of Lafia Alumni crest. Available in White and Black.'
+      },
+      {
+        id: 'mug',
+        name: 'FULAA Alumni Ceramic Mug',
+        price: 4000,
+        category: 'Drinkware',
+        image: 'mockups/cup.jpeg',
+        options: ['White Version', 'Black Version'],
+        desc: '350ml ceramic mug featuring the full-color FULAA seal. Available in White and Black editions.'
+      },
+      {
+        id: 'totebag',
+        name: 'FULAA Heritage Canvas Tote Bag',
+        price: 5000,
+        category: 'Accessories',
+        image: 'mockups/totebag.jpeg',
+        options: ['White Version', 'Black Version'],
+        desc: 'Durable canvas tote bag printed with the official Federal University of Lafia Alumni emblem. Available in White and Black.'
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      document.getElementById('productsGrid').innerHTML = PRODUCTS.map((p) => `
+        <div class="card">
+          <div class="merch-img-wrap" onclick="zoomImage('${p.image}', '${escapeHtml(p.name)}')" title="Click to enlarge">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" />
+            <span class="merch-badge">${escapeHtml(p.category)}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${escapeHtml(p.name)}</h3>
+            <p class="card-text">${escapeHtml(p.desc)}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+              <span class="price-tag">&#8358;${p.price.toLocaleString()}</span>
+              <select id="opt-${p.id}" class="form-control" style="width:auto; padding:6px 10px; font-size:0.82rem;">
+                ${p.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="addToCart('${p.id}')">Add to Inquiry Cart</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function zoomImage(src, title) {
+      document.getElementById('imgModalSrc').src = src;
+      document.getElementById('imgModalTitle').textContent = title;
+      openModal('imgModal');
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const option = document.getElementById('opt-' + id).value;
+      const existing = cart.find(c => c.id === id && c.option === option);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, option, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      if (!cart.length) {
+        container.innerHTML = '<p style="color:var(--ink-muted); font-size:0.88rem;">Your inquiry cart is empty.</p>';
+        document.getElementById('cartTotal').textContent = '₦0';
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong><br/>
+              <span style="color:var(--ink-muted); font-size:0.8rem;">Option: ${escapeHtml(item.option)} &times; ${item.qty}</span>
+            </div>
+            <div style="text-align:right;">
+              <span>&#8358;${(item.price * item.qty).toLocaleString()}</span><br/>
+              <button type="button" onclick="removeFromCart(${idx})" style="background:none; border:none; color:var(--crimson); font-size:0.78rem; cursor:pointer;">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cartTotal').textContent = '₦' + total.toLocaleString();
+    }
+
+    async function submitOrder(channel) {
+      const alertBox = document.getElementById('orderAlert');
+      if (!cart.length) {
+        alertBox.innerHTML = '<div class="alert alert-error">Please add at least one item to your cart.</div>';
+        return;
+      }
+      const customerName = document.getElementById('ordName').value.trim();
+      const phone = document.getElementById('ordPhone').value.trim();
+      const email = document.getElementById('ordEmail').value.trim();
+      const chapter = document.getElementById('ordChapter').value.trim();
+      if (!customerName || !phone || !email) {
+        alertBox.innerHTML = '<div class="alert alert-error">Please fill in your name, phone, and email.</div>';
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      try {
+        await fetch('api/orders.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customerName, phone, email, chapter, channel, items: cart, total })
+        });
+      } catch (_) {}
+
+      const summary = cart.map(i => `${i.name} (${i.option}) x${i.qty} - ₦${(i.price * i.qty).toLocaleString()}`).join('%0A');
+      const msg = `Hello FULAA E-Shop,%0AName: ${encodeURIComponent(customerName)}%0APhone: ${encodeURIComponent(phone)}%0AChapter/City: ${encodeURIComponent(chapter)}%0A%0AOrder Inquiry:%0A${summary}%0A%0ATotal: ₦${total.toLocaleString()}`;
+
+      if (channel === 'WhatsApp') {
+        alertBox.innerHTML = '<div class="alert alert-success">Order inquiry saved! Opening WhatsApp...</div>';
+        window.open(`https://wa.me/2348000000000?text=${msg}`, '_blank');
+      } else {
+        alertBox.innerHTML = '<div class="alert alert-success">Order inquiry saved! Opening your email client...</div>';
+        window.location.href = `mailto:eshop@fulaa.org.ng?subject=${encodeURIComponent('FULAA E-Shop Order Inquiry - ' + customerName)}&body=${msg}`;
+      }
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

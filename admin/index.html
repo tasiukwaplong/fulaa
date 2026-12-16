@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FULAA Admin Portal — Members, Welcome Emails &amp; LMS</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="../logo.jpg" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
+  <style>
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .admin-tab {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .upload-dropzone {
+      border: 2px dashed var(--gold);
+      background: var(--gold-light);
+      border-radius: var(--radius);
+      padding: 34px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--bg-alt);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">FULAA Admin &amp; Secretariat Portal</div>
+      <div class="topbar-links">
+        <a href="../index.html">View Public Website</a>
+        <a href="../lms.html">View Public LMS</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">
+        <img src="../logo.jpg" alt="FULAA Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA ADMIN</span>
+          <span class="brand-sub">Member Onboarding &amp; LMS Management</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="members.html" class="btn btn-primary btn-sm">Members Directory</a>
+        <a href="welcome-preview.html" class="btn btn-outline btn-sm">Sample Welcome Email</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner" style="padding:36px 0;">
+    <div class="container">
+      <h1>Admin Dashboard</h1>
+      <p>Upload Excel/CSV sheets of new FULAA members, preview &amp; send welcome emails with the handbook, and manage LMS classes.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="members" onclick="switchAdminTab('members')">1. Upload Members (Excel)</button>
+        <button class="admin-tab" data-tab="lms" onclick="switchAdminTab('lms')">2. LMS Management</button>
+        <button class="admin-tab" data-tab="inbox" onclick="switchAdminTab('inbox')">3. Orders, Support &amp; Complaints</button>
+      </div>
+
+      <!-- TAB 1: UPLOAD EXCEL OF NEW MEMBERS -->
+      <div class="admin-panel active" id="panel-members">
+        <div class="grid-2" style="gap:28px; align-items:start;">
+          <div class="card" style="border:2px solid var(--gold-border);">
+            <div class="card-body">
+              <span class="card-tag">Step 1 &bull; Bulk Onboarding</span>
+              <h2 class="card-title" style="font-size:1.35rem;">Upload Excel of New Members</h2>
+              <p class="card-text">
+                Upload any <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> file containing member email addresses. All columns in your sheet are preserved automatically. Upon clicking Upload, you will be taken to the Welcome Email Preview page.
+              </p>
+
+              <div id="uploadAlert"></div>
+
+              <form id="excelUploadForm">
+                <div class="upload-dropzone">
+                  <p style="font-weight:700; margin-bottom:8px;">Select Excel or CSV File</p>
+                  <input type="file" id="memberFile" accept=".xlsx,.xls,.csv" class="form-control" style="max-width:360px; margin:0 auto;" />
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" style="flex:1;">Upload &amp; Preview Welcome Email &rarr;</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div>
+                  <span class="card-tag" style="margin-bottom:4px;">Recent Uploads</span>
+                  <h3 class="card-title" style="margin-bottom:0;">Uploaded Members Directory</h3>
+                </div>
+                <a href="members.html" class="btn btn-outline btn-sm">Filter, Sort &amp; Export &rarr;</a>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Chapter</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="membersTableBody">
+                    <tr><td colspan="4" style="color:var(--ink-muted);">No members uploaded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LMS MANAGEMENT -->
+      <div class="admin-panel" id="panel-lms">
+        <div id="lmsAdminAlert"></div>
+        <div class="grid-2" style="gap:28px; margin-bottom:32px;">
+          <!-- Add Recorded Call -->
+          <div class="card">
+            <div class="card-body">
+              <span class="card-tag">LMS &bull; Recorded Calls</span>
+              <h3 class="card-title">Add Recorded Call</h3>
+              <form id="addRecordedForm">
+                <div class="form-group">
+                  <label class="form-label">Session Title</label>
+                  <input type="text" id="recTitle" class="form-control" required placeholder="e.g. Tech Career Roadmap" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Speaker</label>
+                  <input type="text" id="recSpeaker" class="form-control" required placeholder="e.g. Engr. Ibrahim Danjuma" />
+                </div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <input type="text" id="recCat" class="form-control" value="Career & Tech" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <input type="text" id="recDur" class="form-control" value="45 mins" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Embed Video URL (YouTube Embed)</label>
+                  <input type="url" id="recUrl" class="form-control" required value="https://www.youtube.com/embed/dQw4w9WgXcQ" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <textarea id="recDesc" class="form-control" rows="2" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Add Recorded Call</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Add Upcoming Live Class -->
+          <div class="card">
+            <div class="card-body">
+              <span class="card-tag">LMS &bull; Live Classes</span>
+              <h3 class="card-title">Schedule Upcoming Live Class</h3>
+              <form id="addLiveForm">
+                <div class="form-group">
+                  <label class="form-label">Class Title</label>
+                  <input type="text" id="liveTitle" class="form-control" required placeholder="e.g. Cybersecurity Essentials" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Instructor</label>
+                  <input type="text" id="liveInst" class="form-control" required placeholder="Instructor name" />
+                </div>
+                <div class="grid-2" style="gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" id="liveDate" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <input type="text" id="liveTime" class="form-control" value="6:00 PM WAT" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Meeting Link</label>
+                  <input type="url" id="liveLink" class="form-control" value="https://meet.google.com/fulaa-lms-live" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Description</label>
+                  <textarea id="liveDesc" class="form-control" rows="2" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Schedule Live Class</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:28px;">
+          <div class="card"><div class="card-body"><h3 class="card-title">Current Recorded Calls</h3><div id="adminRecordedList"></div></div></div>
+          <div class="card"><div class="card-body"><h3 class="card-title">Current Live Classes</h3><div id="adminLiveList"></div></div></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INBOX -->
+      <div class="admin-panel" id="panel-inbox">
+        <div class="grid-3" style="gap:22px;">
+          <div class="card"><div class="card-body"><span class="card-tag">E-Shop</span><h3 class="card-title">Order Inquiries</h3><div id="ordersList" style="font-size:0.86rem;"></div></div></div>
+          <div class="card"><div class="card-body"><span class="card-tag">Support</span><h3 class="card-title">Member Pledges</h3><div id="supportList" style="font-size:0.86rem;"></div></div></div>
+          <div class="card"><div class="card-body"><span class="card-tag">Secretariat</span><h3 class="card-title">Contacts &amp; Complaints</h3><div id="contactsList" style="font-size:0.86rem;"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    }
+
+    function parseCSVFallback(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(',').map(h => h.trim());
+      return lines.slice(1).map(line => {
+        const cols = line.split(',').map(c => c.trim());
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] || ''; });
+        return normalizeRow(obj);
+      }).filter(r => r.email);
+    }
+
+    function normalizeRow(raw) {
+      const result = {};
+      let detectedEmail = '';
+      let detectedName = '';
+
+      Object.keys(raw).forEach(k => {
+        const cleanKey = k.trim();
+        const val = String(raw[k] ?? '').trim();
+        result[cleanKey] = val;
+
+        const lk = cleanKey.toLowerCase();
+        if (!detectedEmail && (lk.includes('email') || lk === 'e-mail' || val.includes('@'))) {
+          detectedEmail = val;
+        }
+        if (!detectedName && (lk === 'name' || lk === 'full name' || lk === 'fullname' || lk === 'member name')) {
+          detectedName = val;
+        }
+      });
+
+      result.email = detectedEmail;
+      if (detectedName) result.name = detectedName;
+      else if (!result.name) result.name = detectedEmail ? detectedEmail.split('@')[0] : '';
+      return result;
+    }
+
+    document.getElementById('excelUploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('memberFile');
+      const file = fileInput.files[0];
+      const alertBox = document.getElementById('uploadAlert');
+
+      if (!file) {
+        alertBox.innerHTML = '<div class="alert alert-error">Please select an Excel (.xlsx/.xls) or CSV file first.</div>';
+        return;
+      }
+
+      try {
+        let rows = [];
+        if (typeof XLSX !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rawJson = XLSX.utils.sheet_to_json(ws, { defval: '' });
+          rows = rawJson.map(normalizeRow).filter(r => r.email);
+        } else {
+          const txt = await file.text();
+          rows = parseCSVFallback(txt);
+        }
+
+        if (!rows.length) {
+          alertBox.innerHTML = '<div class="alert alert-error">No valid rows with an Email column were found in the uploaded file.</div>';
+          return;
+        }
+
+        let batchId = 'batch-' + Date.now();
+        try {
+          const res = await fetch('../api/members.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'upload_batch', fileName: file.name, members: rows })
+          });
+          const json = await res.json();
+          if (json.ok && json.batchId) batchId = json.batchId;
+        } catch (_) {}
+
+        sessionStorage.setItem('fulaa_latest_batch', JSON.stringify({ batchId, fileName: file.name, members: rows }));
+        window.location.href = 'welcome-preview.html?batchId=' + encodeURIComponent(batchId);
+      } catch (err) {
+        alertBox.innerHTML = '<div class="alert alert-error">Could not parse file: ' + escapeHtml(err.message) + '</div>';
+      }
+    });
+
+    async function loadMembers() {
+      try {
+        const res = await fetch('../api/members.php');
+        const json = await res.json();
+        const members = (json.data && json.data.members) || [];
+        const tbody = document.getElementById('membersTableBody');
+        if (!members.length) return;
+        tbody.innerHTML = members.slice(0, 15).map(m => `
+          <tr>
+            <td>${escapeHtml(m.name || '—')}</td>
+            <td>${escapeHtml(m.email)}</td>
+            <td>${escapeHtml(m.chapter || m.Chapter || '—')}</td>
+            <td>${m.welcomeSent ? '<span style="color:var(--green); font-weight:700;">Sent</span>' : '<span style="color:var(--gold-dark);">Pending</span>'}</td>
+          </tr>
+        `).join('');
+      } catch (_) {}
+    }
+
+    async function loadAdminLMS() {
+      try {
+        const res = await fetch('../api/lms.php');
+        const json = await res.json();
+        const d = json.data || {};
+        document.getElementById('adminRecordedList').innerHTML = (d.recordedCalls || []).map(r => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:10px;">
+            <div><strong>${escapeHtml(r.title)}</strong><br/><span style="font-size:0.8rem; color:var(--ink-muted);">${escapeHtml(r.speaker)}</span></div>
+            <button class="btn btn-crimson btn-sm" onclick="deleteLMS('delete_recorded', '${r.id}')">Delete</button>
+          </div>
+        `).join('') || '<p style="color:var(--ink-muted);">None</p>';
+
+        document.getElementById('adminLiveList').innerHTML = (d.liveClasses || []).map(c => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:10px;">
+            <div><strong>${escapeHtml(c.title)}</strong><br/><span style="font-size:0.8rem; color:var(--ink-muted);">${escapeHtml(c.date)} &bull; ${escapeHtml(c.time)}</span></div>
+            <button class="btn btn-crimson btn-sm" onclick="deleteLMS('delete_live', '${c.id}')">Delete</button>
+          </div>
+        `).join('') || '<p style="color:var(--ink-muted);">None</p>';
+      } catch (_) {}
+    }
+
+    async function deleteLMS(action, id) {
+      await fetch('../api/lms.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, id })
+      });
+      loadAdminLMS();
+    }
+
+    document.getElementById('addRecordedForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        action: 'add_recorded',
+        title: document.getElementById('recTitle').value,
+        speaker: document.getElementById('recSpeaker').value,
+        category: document.getElementById('recCat').value,
+        duration: document.getElementById('recDur').value,
+        videoUrl: document.getElementById('recUrl').value,
+        description: document.getElementById('recDesc').value
+      };
+      const res = await fetch('../api/lms.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        document.getElementById('lmsAdminAlert').innerHTML = '<div class="alert alert-success">Recorded call added to LMS!</div>';
+        e.target.reset();
+        loadAdminLMS();
+      }
+    });
+
+    document.getElementById('addLiveForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        action: 'add_live',
+        title: document.getElementById('liveTitle').value,
+        instructor: document.getElementById('liveInst').value,
+        date: document.getElementById('liveDate').value,
+        time: document.getElementById('liveTime').value,
+        meetingLink: document.getElementById('liveLink').value,
+        description: document.getElementById('liveDesc').value
+      };
+      const res = await fetch('../api/lms.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        document.getElementById('lmsAdminAlert').innerHTML = '<div class="alert alert-success">Upcoming live class scheduled!</div>';
+        e.target.reset();
+        loadAdminLMS();
+      }
+    });
+
+    async function loadInbox() {
+      try {
+        const [ord, sup, con] = await Promise.all([
+          fetch('../api/orders.php').then(r => r.json()),
+          fetch('../api/support.php').then(r => r.json()),
+          fetch('../api/contact.php').then(r => r.json())
+        ]);
+        document.getElementById('ordersList').innerHTML = (ord.data || []).map(o => `<p style="padding:6px 0; border-bottom:1px solid var(--border);"><strong>${escapeHtml(o.customerName)}</strong> (${escapeHtml(o.channel)}) &mdash; &#8358;${Number(o.total).toLocaleString()}</p>`).join('') || 'No orders yet.';
+        document.getElementById('supportList').innerHTML = (sup.data || []).map(s => `<p style="padding:6px 0; border-bottom:1px solid var(--border);"><strong>${escapeHtml(s.name)}</strong> &mdash; &#8358;${Number(s.amount).toLocaleString()} (${escapeHtml(s.fund)})</p>`).join('') || 'No pledges yet.';
+        document.getElementById('contactsList').innerHTML = (con.data || []).map(c => `<p style="padding:6px 0; border-bottom:1px solid var(--border);"><strong>${escapeHtml(c.type)}:</strong> ${escapeHtml(c.subject)} (${escapeHtml(c.name)})</p>`).join('') || 'No messages yet.';
+      } catch (_) {}
+    }
+
+    loadMembers();
+    loadAdminLMS();
+    loadInbox();
+  </script>
+</body>
+</html>

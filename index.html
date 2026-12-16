@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FULAA — Federal University of Lafia Alumni Association</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li class="nav-dropdown">
+          <a href="about.html">About &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Aims &amp; Objectives</a>
+            <a href="about.html#leadership">Past Leadership &amp; Directorate</a>
+            <a href="exco.html">Exco Profiles</a>
+            <a href="chapters.html">Approved Chapters</a>
+            <a href="alumni.html">Outstanding Alumni</a>
+          </div>
+        </li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html">E-Shop</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="assets/FULAA-Handbook.pdf" download class="btn btn-primary btn-sm">Handbook PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero News Slider -->
+  <section class="hero-slider" aria-label="Latest News">
+    <div class="slides-track">
+      <div class="slide active" style="background-image: url('president.jpeg');">
+        <div class="container">
+          <div class="slide-content">
+            <span class="slide-badge">Latest News &bull; Leadership</span>
+            <h1 class="slide-title">Inauguration of New FULAA National Executive Council</h1>
+            <p class="slide-desc">Comrade Abdullahi Musa Arigwaska and the newly elected EXCO pledge progressive leadership, alumni unity, and strategic support for Federal University of Lafia.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openNewsModal(0)">Read More</button>
+              <a href="exco.html" class="btn btn-white">Meet the Exco</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-color: #1f1a10;">
+        <div class="container">
+          <div class="slide-content">
+            <span class="slide-badge">Latest News &bull; LMS Launch</span>
+            <h1 class="slide-title">FULAA Digital Learning Hub &amp; Mentorship Cohort Open</h1>
+            <p class="slide-desc">Access recorded career calls, register for upcoming live classes, and earn your FULAA Executive Leadership &amp; Digital Readiness Certificate.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openNewsModal(1)">Read More</button>
+              <a href="lms.html" class="btn btn-white">Explore LMS</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-color: #14221a;">
+        <div class="container">
+          <div class="slide-content">
+            <span class="slide-badge">Latest News &bull; Alumni Support</span>
+            <h1 class="slide-title">2026/2027 Indigent Students Scholarship &amp; Campus Drive</h1>
+            <p class="slide-desc">Join fellow FULafia graduates in funding tuition grants, hostel upgrades, and ICT lab expansion at the permanent site in Lafia.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="openNewsModal(2)">Read More</button>
+              <a href="support.html" class="btn btn-white">Support the Cause</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container slider-controls">
+      <div class="slider-dots">
+        <button class="slider-dot active" aria-label="Slide 1"></button>
+        <button class="slider-dot" aria-label="Slide 2"></button>
+        <button class="slider-dot" aria-label="Slide 3"></button>
+      </div>
+      <div class="slider-arrows">
+        <button class="slider-btn slider-prev" aria-label="Previous slide">&#8592;</button>
+        <button class="slider-btn slider-next" aria-label="Next slide">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Band -->
+  <section class="stats-band">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num">15,000+</div>
+        <div class="stat-label">Graduates Worldwide</div>
+      </div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Approved Chapters</div>
+      </div>
+      <div>
+        <div class="stat-num">45+</div>
+        <div class="stat-label">Campus &amp; Welfare Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">2011</div>
+        <div class="stat-label">University Heritage</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message from the President -->
+  <section class="section" id="president-message">
+    <div class="container president-grid">
+      <div class="president-photo-wrap">
+        <img src="president.jpeg" alt="Comrade Abdullahi Musa Arigwaska — FULAA National President" />
+        <div class="president-caption">
+          <h4>Comrade Abdullahi Musa Arigwaska</h4>
+          <p>National President, FULAA</p>
+        </div>
+      </div>
+
+      <div>
+        <span class="section-eyebrow">Message from the President</span>
+        <h2 class="section-title">Advancing Integrity, Innovation &amp; Excellence Together</h2>
+        <div class="quote-mark">&ldquo;</div>
+        <p style="font-size:1.03rem; color:var(--ink); margin-bottom:14px;">
+          Dear Distinguished Alumni of the Federal University of Lafia,
+        </p>
+        <p style="color:var(--ink-muted); margin-bottom:14px;">
+          It is with deep humility and renewed determination that I welcome you to the official digital home of the Federal University of Lafia Alumni Association (FULAA). Following our mandate, our administration is committed to building a united, transparent, and impact-driven alumni network that empowers every graduate and strengthens our beloved Alma Mater.
+        </p>
+        <p style="color:var(--ink-muted); margin-bottom:22px;">
+          Through our approved chapters, the FULAA Learning Management System (LMS), scholarship endowments, and regular homecoming programs, we are creating real pathways for mentorship, career mobility, and national development. I invite every graduate—home and in the diaspora—to register, connect with your chapter, download our handbook, and partner with us in writing the next proud chapter of FULafia’s legacy.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="exco.html" class="btn btn-primary">Meet the Executive Council</a>
+          <a href="assets/FULAA-Handbook.pdf" download class="btn btn-outline">Download FULAA Handbook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About FULAA: Aims & Objectives -->
+  <section class="section section-gold">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Who We Are</span>
+        <h2 class="section-title">Aims &amp; Objectives of FULAA</h2>
+        <p class="section-subtitle">Guided by our university motto—Integrity, Innovation, Excellence—FULAA connects graduates across generations to uplift members and the Federal University of Lafia.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag">Unity &amp; Networking</span>
+            <h3 class="card-title">Lifelong Alumni Fellowship</h3>
+            <p class="card-text">Foster strong bonds among all graduates of Federal University of Lafia through approved state and diaspora chapters and annual homecoming events.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag">Career &amp; LMS</span>
+            <h3 class="card-title">Capacity Building &amp; Mentorship</h3>
+            <p class="card-text">Equip members with modern digital skills, career mentorship, recorded masterclasses, and live executive workshops via the FULAA LMS.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <span class="card-tag">Alma Mater Support</span>
+            <h3 class="card-title">University &amp; Student Welfare</h3>
+            <p class="card-text">Mobilize resources for indigent student scholarships, research grants, and campus infrastructure development at FULafia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:34px;">
+        <a href="about.html" class="btn btn-outline">Read Full Aims &amp; Objectives</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Activities & Upcoming Events -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:36px;">
+        <div>
+          <span class="section-eyebrow">Impact in Action</span>
+          <h2 class="section-title" style="font-size:1.7rem;">Recent Activities &amp; Projects</h2>
+          <div style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">Completed &bull; Lafia Campus</span>
+                <h3 class="card-title">Solar-Powered Study Hub &amp; Wi-Fi Support</h3>
+                <p class="card-text">Installation of solar reading stations at the Permanent Site to support final-year students during examination periods.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">Outreach &bull; 2026</span>
+                <h3 class="card-title">Fresh Graduates Induction &amp; Handbook Distribution</h3>
+                <p class="card-text">Welcomed over 1,800 graduating students into FULAA with career readiness clinics and digital handbook access.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="activities.html" class="btn btn-outline btn-sm">View All Projects</a>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-eyebrow">Mark Your Calendar</span>
+          <h2 class="section-title" style="font-size:1.7rem;">Upcoming Events &amp; Programs</h2>
+          <div style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">Jan 16, 2027 &bull; Virtual LMS</span>
+                <h3 class="card-title">AI &amp; Data Analytics Bootcamp for Alumni</h3>
+                <p class="card-text">Live interactive training session hosted on the FULAA LMS with certification upon completion.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <span class="card-tag">Mar 20, 2027 &bull; Lafia</span>
+                <h3 class="card-title">FULAA Annual Homecoming &amp; Convocation Gala</h3>
+                <p class="card-text">Reconnect with classmates, honor Outstanding Alumni, and tour new developments on campus.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="events.html" class="btn btn-primary btn-sm">See All Upcoming Events</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Access Portal -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Alumni Ecosystem</span>
+        <h2 class="section-title">Explore FULAA Services</h2>
+      </div>
+      <div class="grid-4">
+        <a href="lms.html" class="card">
+          <div class="card-body">
+            <span class="card-tag">Learning</span>
+            <h3 class="card-title">FULAA LMS</h3>
+            <p class="card-text">Watch recorded calls, join live classes, and preview your completion certificate.</p>
+          </div>
+        </a>
+        <a href="eshop.html" class="card">
+          <div class="card-body">
+            <span class="card-tag">Merchandise</span>
+            <h3 class="card-title">Official E-Shop</h3>
+            <p class="card-text">Order FULAA hoodies, polo t-shirts, caps, and stickers via WhatsApp or email.</p>
+          </div>
+        </a>
+        <a href="chapters.html" class="card">
+          <div class="card-body">
+            <span class="card-tag">Network</span>
+            <h3 class="card-title">Approved Chapters</h3>
+            <p class="card-text">Find recognized FULAA state and diaspora chapters near you.</p>
+          </div>
+        </a>
+        <a href="support.html" class="card">
+          <div class="card-body">
+            <span class="card-tag">Give Back</span>
+            <h3 class="card-title">Member Support</h3>
+            <p class="card-text">Contribute to scholarships, welfare funds, and university development projects.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-title">FULAA</h4>
+          <p style="font-size:0.9rem; margin-bottom:14px;">
+            Federal University of Lafia Alumni Association. Uniting graduates to uphold Integrity, Innovation, and Excellence.
+          </p>
+          <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="color:#fff; border-color:var(--gold);">Follow on Facebook</a>
+        </div>
+        <div>
+          <h4 class="footer-title">Association</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About &amp; Objectives</a></li>
+            <li><a href="exco.html">Exco Profiles</a></li>
+            <li><a href="chapters.html">Approved Chapters</a></li>
+            <li><a href="alumni.html">Outstanding Alumni</a></li>
+            <li><a href="assets/FULAA-Handbook.pdf" download>Download Handbook PDF</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Portals</h4>
+          <ul class="footer-links">
+            <li><a href="lms.html">Learning Management (LMS)</a></li>
+            <li><a href="eshop.html">FULAA E-Shop</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="support.html">Support &amp; Donations</a></li>
+            <li><a href="contact.html">Contact &amp; Complaints</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Secretariat</h4>
+          <p style="font-size:0.88rem; line-height:1.7;">
+            Federal University of Lafia, Permanent Site, Lafia, Nasarawa State, Nigeria.<br />
+            Email: info@fulaa.org.ng<br />
+            Facebook: facebook.com/fulafiaalumni<br />
+            <a href="admin/index.html" style="color:var(--gold); font-weight:600;">Admin Dashboard &rarr;</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Federal University of Lafia Alumni Association (FULAA). All rights reserved.</span>
+        <span>Motto: Integrity, Innovation, Excellence</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- News Read More Modal -->
+  <div class="modal-backdrop" id="newsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="newsModalTitle" style="font-size:1.15rem;">News Details</h3>
+        <button class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <span class="card-tag" id="newsModalTag">FULAA News</span>
+        <p id="newsModalBody" style="color:var(--ink-muted); margin-bottom:20px; line-height:1.75;"></p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="newsModalAction" href="#" class="btn btn-primary btn-sm">Continue</a>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('newsModal')">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    const NEWS_ITEMS = [
+      {
+        tag: "Leadership • National EXCO",
+        title: "Inauguration of New FULAA National Executive Council",
+        body: "Comrade Abdullahi Musa Arigwaska was officially inaugurated as National President of the Federal University of Lafia Alumni Association (FULAA) alongside members of the National Executive Council. In his inaugural address, the President outlined a four-pillar agenda: Alumni Unity & Chapter Revitalization, Digital Capacity Building through the FULAA LMS, Indigent Student Scholarships, and Transparent Financial Stewardship.",
+        link: "exco.html",
+        linkText: "View Exco Profiles"
+      },
+      {
+        tag: "Education • FULAA LMS",
+        title: "FULAA Digital Learning Hub & Mentorship Cohort Open",
+        body: "The FULAA Learning Management System (LMS) is now live for all registered alumni. Members can stream recorded career masterclasses, reserve seats for upcoming live interactive classes, and complete the FULAA Executive Leadership & Digital Readiness track to generate a verifiable completion certificate.",
+        link: "lms.html",
+        linkText: "Go to LMS Portal"
+      },
+      {
+        tag: "Welfare • Giving Back",
+        title: "2026/2027 Indigent Students Scholarship & Campus Drive",
+        body: "FULAA has launched its annual Alumni Support & Endowment campaign aimed at sponsoring 50 indigent high-performing students at the Federal University of Lafia and expanding solar-powered study hubs on campus. Every contribution, big or small, directly impacts current students.",
+        link: "support.html",
+        linkText: "Support Students Now"
+      }
+    ];
+
+    function openNewsModal(idx) {
+      const item = NEWS_ITEMS[idx] || NEWS_ITEMS[0];
+      document.getElementById('newsModalTag').textContent = item.tag;
+      document.getElementById('newsModalTitle').textContent = item.title;
+      document.getElementById('newsModalBody').textContent = item.body;
+      const action = document.getElementById('newsModalAction');
+      action.href = item.link;
+      action.textContent = item.linkText;
+      openModal('newsModal');
+    }
+  </script>
+</body>
+</html>

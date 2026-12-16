@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us &amp; Complaints — FULAA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="exco.html">Exco</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html">E-Shop</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Contact Us &amp; Complaints Desk</h1>
+      <p>Reach the FULAA National Secretariat for general inquiries, membership verification, chapter support, or formal complaints.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="gap:36px; align-items:start;">
+      <div>
+        <span class="section-eyebrow">Secretariat</span>
+        <h2 class="section-title" style="font-size:1.75rem;">Get in Touch</h2>
+        <p style="color:var(--ink-muted); margin-bottom:22px;">
+          Our Secretariat responds to inquiries and complaints within 24–48 business hours. You can also connect with us on our official Facebook page.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card"><div class="card-body"><strong>Address:</strong><br/><span style="color:var(--ink-muted);">Alumni Secretariat, Federal University of Lafia, Permanent Site, Lafia, Nasarawa State.</span></div></div>
+          <div class="card"><div class="card-body"><strong>Email:</strong><br/><span style="color:var(--ink-muted);">info@fulaa.org.ng / complaints@fulaa.org.ng</span></div></div>
+          <div class="card"><div class="card-body"><strong>Official Facebook:</strong><br/><a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener" style="color:var(--gold-dark); font-weight:600;">www.facebook.com/fulafiaalumni/</a></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid var(--gold-border);">
+        <div class="card-body" style="padding:28px;">
+          <h3 class="card-title" style="font-size:1.3rem;">Send Inquiry or Complaint</h3>
+          <div id="contactAlert"></div>
+          <form id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Submission Type</label>
+              <select id="cType" class="form-control">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Formal Complaint">Formal Complaint / Grievance</option>
+                <option value="Chapter Inquiry">Chapter Registration / Verification</option>
+                <option value="Alumni Nomination">Outstanding Alumni Nomination</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="cName" class="form-control" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="cEmail" class="form-control" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp</label>
+              <input type="tel" id="cPhone" class="form-control" placeholder="0803 000 0000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" id="cSubject" class="form-control" required placeholder="Brief summary" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message / Complaint Details</label>
+              <textarea id="cMessage" class="form-control" rows="4" required placeholder="Provide full details..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit to Secretariat</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 FULAA — Federal University of Lafia Alumni Association.</span>
+      <span><a href="index.html" style="color:var(--gold);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        type: document.getElementById('cType').value,
+        name: document.getElementById('cName').value,
+        email: document.getElementById('cEmail').value,
+        phone: document.getElementById('cPhone').value,
+        subject: document.getElementById('cSubject').value,
+        message: document.getElementById('cMessage').value
+      };
+      try {
+        const res = await fetch('api/contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('contactAlert').innerHTML = '<div class="alert alert-success">Submitted successfully! Reference ID: <strong>' + escapeHtml(data.entry.id) + '</strong>. The Secretariat will review and respond shortly.</div>';
+          e.target.reset();
+        } else {
+          throw new Error(data.error || 'Submission failed');
+        }
+      } catch (err) {
+        document.getElementById('contactAlert').innerHTML = '<div class="alert alert-error">' + escapeHtml(err.message) + '</div>';
+      }
+    });
+  </script>
+</body>
+</html>

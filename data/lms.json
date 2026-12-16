@@ -1,0 +1,61 @@
+{
+  "recordedCalls": [
+    {
+      "id": "rec-1",
+      "title": "Career Transition & Global Tech Opportunities for FULafia Graduates",
+      "speaker": "Engr. Ibrahim Danjuma (Class of 2016)",
+      "duration": "54 mins",
+      "date": "2026-11-18",
+      "category": "Career & Tech",
+      "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+      "description": "Practical strategies for breaking into software engineering, product management, and remote global roles from Nigeria."
+    },
+    {
+      "id": "rec-2",
+      "title": "Grant Writing, Postgraduate Scholarships & Research Fellowships",
+      "speaker": "Dr. Amina Bello (Class of 2015)",
+      "duration": "1 hr 12 mins",
+      "date": "2026-10-29",
+      "category": "Academia & Grants",
+      "videoUrl": "https://www.youtube.com/embed/ysz5S6PUM-U",
+      "description": "Step-by-step walkthrough on winning Chevening, Commonwealth, Erasmus+, and PTDF postgraduate scholarships."
+    },
+    {
+      "id": "rec-3",
+      "title": "Building Sustainable SMEs & Accessing CBN/BOI Youth Funds",
+      "speaker": "Halima Abdullahi (Class of 2017)",
+      "duration": "48 mins",
+      "date": "2026-10-05",
+      "category": "Entrepreneurship",
+      "videoUrl": "https://www.youtube.com/embed/jNQXAC9IVRw",
+      "description": "Financial literacy, CAC compliance, and pitching your business for institutional grants and seed funding."
+    }
+  ],
+  "liveClasses": [
+    {
+      "id": "live-1",
+      "title": "AI & Data Analytics Bootcamp for Alumni",
+      "instructor": "Comrade Musa Arigwaska & Tech Guild",
+      "date": "2027-01-16",
+      "time": "6:00 PM WAT",
+      "platform": "Zoom / Google Meet",
+      "meetingLink": "https://meet.google.com/fulaa-lms-live",
+      "seats": 150,
+      "registrations": 64,
+      "description": "Hands-on live cohort covering Python, data visualization, and AI productivity tools for modern professionals."
+    },
+    {
+      "id": "live-2",
+      "title": "Public Service Leadership & Civil Service Exam Prep",
+      "instructor": "Mal. Suleiman Okafor (Class of 2015)",
+      "date": "2027-01-24",
+      "time": "4:00 PM WAT",
+      "platform": "Microsoft Teams",
+      "meetingLink": "https://teams.microsoft.com/fulaa-leadership",
+      "seats": 200,
+      "registrations": 88,
+      "description": "Interactive mentorship call preparing graduates for federal & state civil service leadership roles."
+    }
+  ],
+  "courseTitle": "FULAA Executive Leadership & Digital Readiness Certificate"
+}

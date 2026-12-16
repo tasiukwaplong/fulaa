@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Support &amp; Giving Back — FULAA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="exco.html">Exco</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html">E-Shop</a></li>
+        <li><a href="support.html" class="active">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Support FULAA &amp; Our Alma Mater</h1>
+      <p>Every contribution from our alumni strengthens student scholarships, campus infrastructure, and member welfare programs.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="gap:36px; align-items:start;">
+      <div>
+        <span class="section-eyebrow">Priority Causes</span>
+        <h2 class="section-title" style="font-size:1.75rem;">Where Your Support Goes</h2>
+        <div style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+          <div class="card">
+            <div class="card-body">
+              <span class="card-tag">Education</span>
+              <h3 class="card-title">Indigent Students Scholarship Fund</h3>
+              <p class="card-text">Covers registration fees and textbooks for high-achieving students facing financial hardship at FULafia.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <span class="card-tag">Infrastructure</span>
+              <h3 class="card-title">Campus Solar &amp; ICT Hub Expansion</h3>
+              <p class="card-text">Expands solar-powered study pavilions and high-speed internet access at the Permanent Site.</p>
+            </div>
+          </div>
+          <div class="card" style="background:var(--gold-light); border-color:var(--gold-border);">
+            <div class="card-body">
+              <span class="card-tag">Official Account Details</span>
+              <h3 class="card-title">Direct Bank Transfer</h3>
+              <p style="font-size:0.93rem; color:var(--ink);">
+                <strong>Account Name:</strong> Federal University of Lafia Alumni Association<br/>
+                <strong>Bank:</strong> Zenith Bank / First Bank (Official Alumni Account)<br/>
+                <strong>Account No:</strong> 101XXXXXXX (Confirm via Secretariat)<br/>
+                <strong>Reference:</strong> Your Name + Cause (e.g. Scholarship)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border:2px solid var(--gold-border);">
+        <div class="card-body" style="padding:28px;">
+          <h3 class="card-title" style="font-size:1.3rem;">Submit Support Pledge / Notification</h3>
+          <p class="card-text">Let the Financial Secretary know about your support pledge or transfer so we can issue an official receipt.</p>
+          <div id="supportAlert"></div>
+          <form id="supportForm">
+            <div class="form-group">
+              <label class="form-label">Select Fund / Cause</label>
+              <select id="supFund" class="form-control">
+                <option>Indigent Students Scholarship Fund</option>
+                <option>Campus Solar &amp; ICT Hub Expansion</option>
+                <option>Alumni Welfare &amp; Emergency Support</option>
+                <option>Annual Dues / General Endowment</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="supName" class="form-control" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="supEmail" class="form-control" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp</label>
+              <input type="tel" id="supPhone" class="form-control" required placeholder="0803 000 0000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Amount (&#8358;)</label>
+              <input type="number" id="supAmount" class="form-control" required min="500" placeholder="e.g. 10000" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Note (Optional)</label>
+              <textarea id="supNote" class="form-control" rows="3" placeholder="Graduation year, chapter, or dedication note..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Support Pledge</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 FULAA — Federal University of Lafia Alumni Association.</span>
+      <span><a href="index.html" style="color:var(--gold);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('supportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        fund: document.getElementById('supFund').value,
+        name: document.getElementById('supName').value,
+        email: document.getElementById('supEmail').value,
+        phone: document.getElementById('supPhone').value,
+        amount: document.getElementById('supAmount').value,
+        note: document.getElementById('supNote').value
+      };
+      try {
+        const res = await fetch('api/support.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('supportAlert').innerHTML = '<div class="alert alert-success">Thank you! Your support pledge of &#8358;' + Number(payload.amount).toLocaleString() + ' has been recorded. Our Financial Secretary will follow up.</div>';
+          e.target.reset();
+        } else {
+          throw new Error(data.error || 'Submission failed');
+        }
+      } catch (err) {
+        document.getElementById('supportAlert').innerHTML = '<div class="alert alert-error">' + escapeHtml(err.message) + '</div>';
+      }
+    });
+  </script>
+</body>
+</html>

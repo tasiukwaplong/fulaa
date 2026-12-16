@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Events &amp; Programs — FULAA</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="logo.jpg" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">Integrity &bull; Innovation &bull; Excellence</div>
+      <div class="topbar-links">
+        <a href="assets/FULAA-Handbook.pdf" download>Download Handbook (PDF)</a>
+        <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" rel="noopener">Facebook</a>
+        <a href="admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FULAA Official Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA</span>
+          <span class="brand-sub">Federal University of Lafia Alumni</span>
+        </div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="exco.html">Exco</a></li>
+        <li><a href="chapters.html">Chapters</a></li>
+        <li><a href="alumni.html">Alumni</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="lms.html">LMS</a></li>
+        <li><a href="eshop.html">E-Shop</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Upcoming Events &amp; Programs</h1>
+      <p>Stay updated on FULAA summits, chapter hangouts, career bootcamps, and annual homecoming programs.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Jan 16, 2027 &bull; Virtual LMS</span>
+          <h3 class="card-title">AI &amp; Data Analytics Bootcamp</h3>
+          <p class="card-text">Interactive online cohort for alumni looking to build practical data and AI skills. Includes certificate of completion.</p>
+          <a href="lms.html" class="btn btn-primary btn-sm">Register on LMS</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Feb 14, 2027 &bull; Abuja</span>
+          <h3 class="card-title">Abuja &amp; North Central Alumni Dinner</h3>
+          <p class="card-text">Evening of networking, mentorship pairing, and chapter fundraising hosted by the FCT Abuja Chapter.</p>
+          <button class="btn btn-outline btn-sm" onclick="rsvpEvent('Abuja & North Central Alumni Dinner')">RSVP Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Mar 20, 2027 &bull; Lafia Campus</span>
+          <h3 class="card-title">FULAA Annual Homecoming &amp; AGM</h3>
+          <p class="card-text">National Annual General Meeting, campus tour, Outstanding Alumni Awards, and presentation of the Indigent Scholars Fund.</p>
+          <button class="btn btn-primary btn-sm" onclick="rsvpEvent('FULAA Annual Homecoming & AGM')">RSVP Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="rsvpBanner" style="margin-top:24px;"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 FULAA — Federal University of Lafia Alumni Association.</span>
+      <span><a href="index.html" style="color:var(--gold);">Back to Home</a></span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function rsvpEvent(title) {
+      const box = document.getElementById('rsvpBanner');
+      box.innerHTML = `<div class="container"><div class="alert alert-success">Thank you! Your interest for <strong>${escapeHtml(title)}</strong> has been noted. Check our <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" style="text-decoration:underline;">Facebook page</a> or <a href="contact.html" style="text-decoration:underline;">contact the Secretariat</a> for full venue pass details.</div></div>`;
+    }
+  </script>
+</body>
+</html>

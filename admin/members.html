@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Directory — FULAA Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="../logo.jpg" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
+  <style>
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .export-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table.members-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+    table.members-table th,
+    table.members-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.members-table th {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 2px solid var(--gold);
+    }
+    table.members-table th:hover {
+      background: var(--gold-soft);
+    }
+    table.members-table tbody tr:hover {
+      background: #FFFDF8;
+    }
+    .sort-indicator {
+      margin-left: 6px;
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">FULAA Admin &bull; Members Directory</div>
+      <div class="topbar-links">
+        <a href="index.html">&larr; Back to Admin Dashboard</a>
+        <a href="../index.html">Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html" class="brand">
+        <img src="../logo.jpg" alt="FULAA Logo" />
+        <div class="brand-text">
+          <span class="brand-title">FULAA ADMIN</span>
+          <span class="brand-sub">Members Directory</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">Upload Members</a>
+        <a href="welcome-preview.html" class="btn btn-primary btn-sm">Welcome Email</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner" style="padding:36px 0;">
+    <div class="container">
+      <h1>Uploaded Members Directory</h1>
+      <p>Filter, sort, and export uploaded FULAA alumni records.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="filter-group">
+          <input type="text" id="searchInput" class="form-control" style="max-width:300px;" placeholder="Search across all columns..." />
+          <select id="statusFilter" class="form-control" style="max-width:180px;">
+            <option value="all">All Statuses</option>
+            <option value="sent">Welcome Sent</option>
+            <option value="pending">Pending</option>
+          </select>
+          <select id="batchFilter" class="form-control" style="max-width:210px;">
+            <option value="all">All Upload Batches</option>
+          </select>
+        </div>
+
+        <div class="export-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportXLSX()">Export Excel (.xlsx)</button>
+        </div>
+      </div>
+
+      <p id="countInfo" style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:12px;">Loading members...</p>
+
+      <div class="table-wrap">
+        <table class="members-table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody">
+            <tr><td style="color:var(--ink-muted);">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    let allMembers = [];
+    let filteredMembers = [];
+    let columns = [];
+    let sortCol = 'uploadedAt';
+    let sortDir = 'desc';
+
+    const INTERNAL_KEYS = new Set(['batchId', 'welcomeSent', 'sentAt', 'uploadedAt']);
+
+    async function loadData() {
+      try {
+        const res = await fetch('../api/members.php');
+        const json = await res.json();
+        if (json.ok && json.data) {
+          allMembers = json.data.members || [];
+          populateBatchFilter(json.data.batches || []);
+        }
+      } catch (_) {}
+
+      if (!allMembers.length) {
+        const stored = sessionStorage.getItem('fulaa_latest_batch');
+        if (stored) {
+          try {
+            const parsed = JSON.parse(stored);
+            allMembers = (parsed.members || []).map(m => ({ ...m, batchId: parsed.batchId || 'local', welcomeSent: false }));
+          } catch (_) {}
+        }
+      }
+
+      detectColumns();
+      applyFiltersAndSort();
+    }
+
+    function populateBatchFilter(batches) {
+      const sel = document.getElementById('batchFilter');
+      batches.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.batchId;
+        opt.textContent = `${b.fileName} (${b.count})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function detectColumns() {
+      const colSet = new Set();
+      allMembers.forEach(m => {
+        Object.keys(m).forEach(k => {
+          if (!INTERNAL_KEYS.has(k)) colSet.add(k);
+        });
+      });
+      columns = Array.from(colSet);
+      if (!columns.length) {
+        columns = ['name', 'email'];
+      }
+    }
+
+    function applyFiltersAndSort() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const batch = document.getElementById('batchFilter').value;
+
+      filteredMembers = allMembers.filter(m => {
+        if (status === 'sent' && !m.welcomeSent) return false;
+        if (status === 'pending' && m.welcomeSent) return false;
+        if (batch !== 'all' && (m.batchId || '') !== batch) return false;
+        if (q) {
+          const hay = Object.values(m).map(v => String(v ?? '')).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filteredMembers.sort((a, b) => {
+        let va = a[sortCol] ?? '';
+        let vb = b[sortCol] ?? '';
+        if (sortCol === 'welcomeSent') {
+          va = a.welcomeSent ? 'Sent' : 'Pending';
+          vb = b.welcomeSent ? 'Sent' : 'Pending';
+        }
+        const cmp = String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' });
+        return sortDir === 'asc' ? cmp : -cmp;
+      });
+
+      renderTable();
+    }
+
+    function toggleSort(col) {
+      if (sortCol === col) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortCol = col;
+        sortDir = 'asc';
+      }
+      applyFiltersAndSort();
+    }
+
+    function renderTable() {
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+      const countInfo = document.getElementById('countInfo');
+
+      countInfo.textContent = `Showing ${filteredMembers.length} of ${allMembers.length} uploaded member(s). Click any column header to sort.`;
+
+      const allCols = [...columns, 'welcomeSent'];
+      head.innerHTML = '<tr>' + allCols.map(col => {
+        const label = col === 'welcomeSent' ? 'Welcome Status' : col;
+        const indicator = sortCol === col ? (sortDir === 'asc' ? '▲' : '▼') : '⇅';
+        return `<th onclick="toggleSort('${escapeHtml(col)}')">${escapeHtml(label)}<span class="sort-indicator">${indicator}</span></th>`;
+      }).join('') + '</tr>';
+
+      if (!filteredMembers.length) {
+        body.innerHTML = `<tr><td colspan="${allCols.length}" style="color:var(--ink-muted); text-align:center; padding:28px;">No members match your current filter.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filteredMembers.map(m => {
+        const cells = columns.map(col => `<td>${escapeHtml(m[col] || '—')}</td>`).join('');
+        const statusCell = m.welcomeSent
+          ? '<td><span style="color:var(--green); font-weight:700;">Sent</span></td>'
+          : '<td><span style="color:var(--gold-dark); font-weight:600;">Pending</span></td>';
+        return `<tr>${cells}${statusCell}</tr>`;
+      }).join('');
+    }
+
+    function getExportRows() {
+      return filteredMembers.map(m => {
+        const row = {};
+        columns.forEach(c => { row[c] = m[c] ?? ''; });
+        row['Welcome Status'] = m.welcomeSent ? 'Sent' : 'Pending';
+        return row;
+      });
+    }
+
+    function exportCSV() {
+      const rows = getExportRows();
+      if (!rows.length) return alert('No rows to export.');
+      const headers = Object.keys(rows[0]);
+      const csvLines = [
+        headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(','),
+        ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
+      ];
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'FULAA-Members-Export.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportXLSX() {
+      const rows = getExportRows();
+      if (!rows.length) return alert('No rows to export.');
+      if (typeof XLSX === 'undefined') return exportCSV();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Members');
+      XLSX.writeFile(wb, 'FULAA-Members-Export.xlsx');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFiltersAndSort);
+    document.getElementById('statusFilter').addEventListener('change', applyFiltersAndSort);
+    document.getElementById('batchFilter').addEventListener('change', applyFiltersAndSort);
+
+    loadData();
+  </script>
+</body>
+</html>

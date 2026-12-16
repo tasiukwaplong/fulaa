@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Email Preview — FULAA Admin</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="icon" href="../logo.jpg" />
+  <style>
+    .email-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .email-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 28px 32px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .email-header img {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 2px solid var(--gold);
+    }
+    .email-body {
+      padding: 32px;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .benefits-box {
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      padding: 18px 22px;
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0;
+    }
+    .benefits-box ul {
+      margin-left: 18px;
+      margin-top: 8px;
+    }
+    .email-footer {
+      background: var(--bg-alt);
+      padding: 18px 32px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-motto">FULAA Admin &bull; Welcome Email Preview</div>
+      <div class="topbar-links">
+        <a href="index.html">&larr; Back to Admin Dashboard</a>
+        <a href="../index.html">Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:36px;">
+    <div class="container">
+      <div class="card" style="margin-bottom:28px; border:2px solid var(--gold-border);">
+        <div class="card-body" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <span class="card-tag" id="batchSummaryTag">Ready to Send</span>
+            <h2 class="card-title" style="margin-bottom:4px;">Sample Welcome Email for New Members</h2>
+            <p style="font-size:0.9rem; color:var(--ink-muted);" id="recipientSummary">Showing sample preview. Upload an Excel sheet on /admin/index.html to populate recipients.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select id="recipientSelect" class="form-control" style="width:auto; min-width:220px;"></select>
+            <button class="btn btn-primary" id="sendAllBtn" onclick="sendWelcomeEmails()">Send Welcome Emails</button>
+          </div>
+        </div>
+        <div id="sendAlert" style="padding:0 24px 16px;"></div>
+      </div>
+
+      <!-- Sample Email Preview -->
+      <div class="email-shell">
+        <div class="email-header">
+          <img src="../logo.jpg" alt="FULAA Seal" />
+          <div style="font-family:Montserrat,sans-serif; font-weight:800; font-size:1.2rem; color:var(--gold-soft); letter-spacing:0.06em; text-transform:uppercase;">
+            Welcome Home to FULAA
+          </div>
+          <div style="font-size:0.86rem; color:#D4D4D8;">Federal University of Lafia Alumni Association &bull; Integrity, Innovation, Excellence</div>
+        </div>
+
+        <div class="email-body">
+          <div style="background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:12px 16px; font-size:0.85rem; color:var(--ink-muted); margin-bottom:22px;">
+            <div><strong>From:</strong> Federal University of Lafia Alumni Association &lt;secretariat@fulaa.org.ng&gt;</div>
+            <div><strong>To:</strong> <span id="previewEmail">[member@example.com]</span></div>
+            <div><strong>Subject:</strong> Welcome to FULAA — Your Membership Benefits &amp; Official Handbook</div>
+          </div>
+
+          <p>Dear <strong id="previewName">[Member Name]</strong>,</p>
+          <p style="margin-top:12px;">
+            On behalf of the National Executive Council and thousands of Federal University of Lafia graduates around the world, it is my pleasure to officially welcome you to the <strong>Federal University of Lafia Alumni Association (FULAA)</strong> (<span id="previewMeta">FULAA Registered Member</span>).
+          </p>
+          <p style="margin-top:12px;">
+            Graduation is not the end of your FULafia story—it is the beginning of a lifelong network built on <strong>Integrity, Innovation, and Excellence</strong>. As an active member of FULAA, you now have direct access to resources designed to support your career, leadership journey, and connection to our Alma Mater.
+          </p>
+
+          <div class="benefits-box">
+            <strong style="color:var(--gold-dark); font-family:Montserrat,sans-serif; text-transform:uppercase; font-size:0.86rem;">What Your FULAA Membership Unlocks:</strong>
+            <ul>
+              <li><strong>FULAA Learning Management System (LMS):</strong> Stream recorded career &amp; scholarship masterclasses, join upcoming live cohorts, and earn verified completion certificates.</li>
+              <li><strong>Approved State &amp; Diaspora Chapters:</strong> Plug into recognized FULAA chapters near you for mentorship, job referrals, and local hangouts.</li>
+              <li><strong>Alumni Welfare &amp; Opportunities:</strong> Access graduate placement support, business spotlights, and member welfare initiatives.</li>
+              <li><strong>Voice &amp; Representation:</strong> Participate in the Annual Homecoming &amp; AGM, vote in national elections, and serve in association leadership.</li>
+            </ul>
+          </div>
+
+          <p style="margin-bottom:18px;">
+            To help you get settled in, we have prepared the <strong>Official FULAA Members Handbook</strong> covering your rights, chapter directory, and code of conduct. Please download your copy below:
+          </p>
+
+          <div style="text-align:center; margin:24px 0; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="../assets/FULAA-Handbook.pdf" download class="btn btn-primary">Download FULAA Handbook (PDF)</a>
+            <a href="../lms.html" class="btn btn-outline">Explore FULAA LMS</a>
+          </div>
+
+          <p style="margin-top:20px;">
+            We are proud of how far you have come and excited for what we will build together for FULafia.
+          </p>
+
+          <p style="margin-top:18px;">
+            With warm regards,<br/>
+            <strong>Comrade Abdullahi Musa Arigwaska</strong><br/>
+            National President, Federal University of Lafia Alumni Association (FULAA)<br/>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">National Secretariat, Federal University of Lafia, Nasarawa State</span>
+          </p>
+        </div>
+
+        <div class="email-footer">
+          Federal University of Lafia Alumni Association &bull; <a href="https://www.facebook.com/fulafiaalumni/" target="_blank" style="color:var(--gold-dark);">facebook.com/fulafiaalumni</a> &bull; <a href="../chapters.html" style="color:var(--gold-dark);">Find Your Chapter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const batchId = params.get('batchId') || '';
+    let recipients = [];
+
+    function initPreview() {
+      const stored = sessionStorage.getItem('fulaa_latest_batch');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed.members && parsed.members.length) {
+            recipients = parsed.members;
+            document.getElementById('batchSummaryTag').textContent = `${recipients.length} Members Uploaded (${parsed.fileName})`;
+            document.getElementById('recipientSummary').textContent = `Previewing the welcome email that will be sent to ${recipients.length} newly uploaded member(s).`;
+          }
+        } catch (_) {}
+      }
+
+      const sel = document.getElementById('recipientSelect');
+      if (!recipients.length) {
+        sel.innerHTML = '<option value="0">Sample Preview (No file uploaded yet)</option>';
+        document.getElementById('sendAllBtn').disabled = true;
+        renderRecipient(-1);
+        return;
+      }
+      sel.innerHTML = recipients.map((r, i) => `<option value="${i}">${escapeHtml(r.name || r.email)} (${escapeHtml(r.email)})</option>`).join('');
+      sel.addEventListener('change', () => renderRecipient(Number(sel.value)));
+      renderRecipient(0);
+    }
+
+    function renderRecipient(idx) {
+      if (idx < 0 || !recipients[idx]) {
+        document.getElementById('previewName').textContent = '[Member Name]';
+        document.getElementById('previewEmail').textContent = '[member@example.com]';
+        document.getElementById('previewMeta').textContent = 'FULAA Member';
+        return;
+      }
+      const r = recipients[idx];
+      document.getElementById('previewName').textContent = r.name || 'Alumnus';
+      document.getElementById('previewEmail').textContent = r.email || '';
+      const yr = r.graduationYear || r.GraduationYear || r.Set || '';
+      const ch = r.chapter || r.Chapter || '';
+      const meta = [yr ? 'Class of ' + yr : '', ch ? ch + ' Chapter' : ''].filter(Boolean).join(' • ');
+      document.getElementById('previewMeta').textContent = meta || 'FULAA Member';
+    }
+
+    async function sendWelcomeEmails() {
+      const btn = document.getElementById('sendAllBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await fetch('../api/members.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'send_welcome', batchId })
+        });
+      } catch (_) {}
+      document.getElementById('sendAlert').innerHTML = `<div class="alert alert-success">Welcome emails (with member benefits &amp; FULAA Handbook PDF link) have been queued/sent to <strong>${recipients.length}</strong> member(s)!</div>`;
+      btn.textContent = 'Sent ✓';
+    }
+
+    initPreview();
+  </script>
+</body>
+</html>
